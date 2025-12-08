@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login INDvidados</title>
+    <style>
+        /* Estilos Base - Adaptados do seu tema Dark */
+        body {
+            background-color: #000;
+            color: #fff;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px; 
+            box-sizing: border-box;
+        }
+
+        .login-box {
+            padding: 40px;
+            background: rgba(17, 17, 17, 0.9);
+            box-shadow: 0 0 15px rgba(3, 233, 244, 0.5); 
+            border-radius: 8px;
+            width: 100%;
+            max-width: 380px; 
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .logo-container {
+            margin-bottom: 30px;
+        }
+        .logo-container img {
+            max-width: 150px; 
+            height: auto;
+        }
+
+        .login-box h2 {
+            color: #fff;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-bottom: 2px solid #03e9f4;
+            padding-bottom: 10px;
+        }
+
+        /* Campos de Formulário */
+        .user-box {
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .user-box input {
+            width: 100%;
+            padding: 10px 0;
+            font-size: 16px;
+            color: #fff;
+            border: none;
+            border-bottom: 1px solid #fff;
+            outline: none;
+            background: transparent;
+            box-sizing: border-box;
+        }
+        
+        .user-box label {
+            position: absolute;
+            top: 0;
+            left: 0;
+            padding: 10px 0;
+            font-size: 16px;
+            color: #fff;
+            pointer-events: none;
+            transition: 0.5s;
+        }
+
+        .user-box input:focus ~ label,
+        .user-box input:valid ~ label {
+            top: -20px;
+            left: 0;
+            color: #03e9f4;
+            font-size: 12px;
+        }
+
+        /* Botão */
+        button {
+            width: 100%;
+            background: transparent;
+            border: 1px solid #03e9f4;
+            color: #03e9f4;
+            padding: 12px 20px;
+            font-size: 16px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: 0.5s;
+            letter-spacing: 2px;
+            margin-top: 10px;
+            border-radius: 4px;
+        }
+
+        button:hover {
+            background: #03e9f4;
+            color: #000;
+            box-shadow: 0 0 5px #03e9f4, 0 0 10px #03e9f4;
+        }
+        
+        /* Links */
+        .register-link {
+            margin-top: 20px;
+            color: #aaa;
+            font-size: 0.9em;
+        }
+
+        .register-link a {
+            color: #03e9f4;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .register-link a:hover {
+            color: #f403e9;
+        }
+
+        /* --- MEDIA QUERIES (Responsividade) --- */
+        @media (max-width: 500px) {
+            .login-box {
+                padding: 25px 20px; 
+                max-width: 100%;
+            }
+            body {
+                padding: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-box">
+        <div class="logo-container">
+            <img src="{{ url_for('static', filename='logo.png') }}" alt="Logo INDvidados">
+        </div>
+        
+        <h2>Login</h2>
+        <form action="{{ url_for('login') }}" method="POST">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div style="color: {{ 'red' if category == 'error' else '#03e9f4' }}; margin-bottom: 10px;">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+            
+            <div class="user-box">
+                <input type="text" name="username" required="" autocomplete="email">
+                <label>E-mail</label>
+            </div>
+            <div class="user-box">
+                <input type="password" name="password" required="" autocomplete="current-password">
+                <label>Senha</label>
+            </div>
+            <button type="submit">Entrar</button>
+        </form>
+        <div class="register-link">
+            Não tem conta? <a href="{{ url_for('register') }}">Crie sua conta!</a>
+        </div>
+    </div>
+</body>
+</html>
